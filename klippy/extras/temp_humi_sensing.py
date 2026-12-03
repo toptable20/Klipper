@@ -72,12 +72,12 @@ class TempHumiSensing:
             query_adc.register_adc("humiSensor", self.mcu_adc_humi)
         
     def adc_temp_callback(self, read_time, read_value):
-        raw_temp = -66.875 + 218.75*(read_value*3.3/5.0)
+        raw_temp = -66.875 + 218.75*(read_value*3.3/3.3)
         self.temp_buffer.append(raw_temp)
         self.temp = sum(self.temp_buffer) / len(self.temp_buffer)
 
     def adc_humi_callback(self, read_time, read_value):
-        raw_humi = -12.5+125*(read_value*3.3/5.0)
+        raw_humi = -12.5+125*(read_value*3.3/3.3)
         self.humi_buffer.append(raw_humi)
         self.humi = sum(self.humi_buffer) / len(self.humi_buffer)
             
